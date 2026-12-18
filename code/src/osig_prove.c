@@ -173,7 +173,7 @@ static int osig_user_prove_round2(
 
   // rejection sampling
   // sample u3 uniform in (0,1), goto reject if u3 > exp(pi * (sq_norm_y3 - sq_norm_z3) / PARAM_S3SQ_ISS) / PARAM_REJ3_ISS
-  if (_reject_exp(exp(M_PI * (double)(sq_norm_y3 - sq_norm_z3) / (double)PARAM_S3SQ_ISS)/(double)PARAM_REJ3_ISS)) {
+  if (_reject_exp(exp(M_PI * (double)((__int128)sq_norm_y3 - (__int128)sq_norm_z3) / (double)PARAM_S3SQ_ISS)/(double)PARAM_REJ3_ISS)) {
     return 0;
   }
 
@@ -504,9 +504,9 @@ static int osig_user_prove_round5(
   // sample u1 uniform in (0,1), goto reject if u1 > exp(pi * (sq_norm_y1 - sq_norm_z1) / PARAM_S1SQ_ISS) / PARAM_REJ1_ISS
   // sample u2 uniform in (0,1), goto reject if u2 > exp(pi * (sq_norm_y2 - sq_norm_z2) / PARAM_S2SQ_ISS) / PARAM_REJ2_ISS
   if (_reject_exp(
-    exp(M_PI * (double)(sq_norm_y1 - sq_norm_z1) / (double)PARAM_S1SQ_ISS) / (double)PARAM_REJ1_ISS
+    exp(M_PI * (double)((__int128)sq_norm_y1 - (__int128)sq_norm_z1) / (double)PARAM_S1SQ_ISS) / (double)PARAM_REJ1_ISS
   ) || _reject_exp(
-    exp(M_PI * (double)(sq_norm_y2 - sq_norm_z2) / (double)PARAM_S2SQ_ISS) / (double)PARAM_REJ2_ISS
+    exp(M_PI * (double)((__int128)sq_norm_y2 - (__int128)sq_norm_z2) / (double)PARAM_S2SQ_ISS) / (double)PARAM_REJ2_ISS
   )) {
     return 0;
   }
