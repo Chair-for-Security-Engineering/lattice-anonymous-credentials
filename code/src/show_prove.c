@@ -164,7 +164,7 @@ static int show_user_prove_round2(
 
   // rejection sampling
   // sample u3 uniform in (0,1), goto reject if u3 > exp(pi * (sq_norm_y3 - sq_norm_z3) / PARAM_S3SQ_SHOW) / PARAM_REJ3_SHOW
-  if (_reject_exp(exp(M_PI * (double)(sq_norm_y3 - sq_norm_z3) / (double)PARAM_S3SQ_SHOW)/(double)PARAM_REJ3_SHOW)) {
+  if (_reject_exp(exp(M_PI * (double)((__int128)sq_norm_y3 - (__int128)sq_norm_z3) / (double)PARAM_S3SQ_SHOW)/(double)PARAM_REJ3_SHOW)) {
     return 0;
   }
 
@@ -614,7 +614,8 @@ static int show_user_prove_round5(
     const poly_qshow_vec_m2 s2,
     const poly_qshow_vec_m1 y1,
     const poly_qshow_vec_m2 y2) {
-  uint64_t sq_norm_y1, sq_norm_z1, sq_norm_y2, sq_norm_z2;
+  uint64_t sq_norm_y2, sq_norm_z2;
+  uint128 sq_norm_y1, sq_norm_z1;
 
   // computing z1 = y1 + c.s1, z2 = y2 + c.s2 (and square norms)
   poly_qshow_vec_m1_mul_poly_qshow(proof->z1, s1, proof->c); 
@@ -631,9 +632,9 @@ static int show_user_prove_round5(
   // sample u1 uniform in (0,1), goto reject if u1 > exp(pi * (sq_norm_y1 - sq_norm_z1) / PARAM_S1SQ_SHOW) / PARAM_REJ1_SHOW
   // sample u2 uniform in (0,1), goto reject if u2 > exp(pi * (sq_norm_y2 - sq_norm_z2) / PARAM_S2SQ_SHOW) / PARAM_REJ2_SHOW
   if (_reject_exp(
-    exp(M_PI * (double)(sq_norm_y1 - sq_norm_z1) / (double)PARAM_S1SQ_SHOW) / (double)PARAM_REJ1_SHOW
+    exp(M_PI * (double)((__int128)sq_norm_y1 - (__int128)sq_norm_z1) / (double)PARAM_S1SQ_SHOW) / (double)PARAM_REJ1_SHOW
   ) || _reject_exp(
-    exp(M_PI * (double)(sq_norm_y2 - sq_norm_z2) / (double)PARAM_S2SQ_SHOW) / (double)PARAM_REJ2_SHOW
+    exp(M_PI * (double)((__int128)sq_norm_y2 - (__int128)sq_norm_z2) / (double)PARAM_S2SQ_SHOW) / (double)PARAM_REJ2_SHOW
   )) {
     return 0;
   }
